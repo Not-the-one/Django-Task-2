@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from users import views
+app_name = 'users'
 urlpatterns = [
     path('userreg', views.userreg, name='userreg'),
     path('userlog', views.userlog, name='userlogin'),

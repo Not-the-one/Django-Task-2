@@ -1,10 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Book List</title>
-</head>
-<body>
-    <h1>Book List</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-3 p-5 w-50 text-center">
+    <h2 class="mb-3 mt-3">Book List</h2>
+    <table class="table">
+        <tr>
+            <th>Title</th><th>Author</th><th>Price</th><th>Page</th><th>Language</th>
+        </tr>
+        {% for i in books %}
+            <tr>
+                <td>
+                    {% if i.image %}
+                        <img src="{{i.image.url}}" height="100px" width="100px"></td>
+                    {% else %}
+                        <p>No image</p>
+                    {% endif %}
+                </td>
+                <td>{{i.title}}</td>
+                <td>{{i.author}}</td>
+                <td>{{i.price}}</td>
+                <td>{{i.pages}}</td>
+                <td>{{i.language}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+<!--    <ol>-->
+<!--        {% for i in books %}-->
+<!--        <li>-->
+<!--            <h5>{{i.title}}</h5>-->
+<!--            <ul>-->
+<!--                <li>{{i.author}}</li>-->
+<!--                <li>{{i.price}}</li>-->
+<!--                <li>{{i.pages}}</li>-->
+<!--                <li>{{i.language}}</li>-->
+<!--            </ul>-->
+<!--        </li>-->
+<!--        <br><br>-->
+<!--        {% endfor %}-->
+<!--    </ol>-->
+
+</div>
+{% endblock %}

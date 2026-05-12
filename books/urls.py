@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from books import views
+app_name = 'books'
 urlpatterns = [
     path('',views.home, name='home'),
     path('bookadd', views.bookadd, name='bookadd'),
